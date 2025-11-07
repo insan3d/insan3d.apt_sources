@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/tasks.json
+---
+- name: Find all APT sources files
+  when: apt_sources_remove_other
+  block:
+    - name: Find all APT sources files
+      register: delete_lists
+      become: false
+
+      ansible.builtin.find:
+        paths: "{{ apt_sources_configuration_path }}"
+        recurse: true
+        use_regex: true
+        patterns: .*\.(list|sources)
+
+    - name: Delete old file
+      with_items: "{{ delete_lists.files }}"
+      when: item.path != apt_sources_target
+      loop_control:
+        label: "{{ item.path }}"
+
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+
+- name: Ensure new sources config present
+  ansible.builtin.template:
+    src: apt.sources.j2
+    dest: /etc/apt/sources.list.d/apt.sources
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Ensure GPG keys are present
+  with_items: "{{ apt_sources_copy_keys | dict2items(key_name='file', value_name='key') }}"
+  loop_control:
+    label: "{{ item.file }}"
+
+  ansible.builtin.copy:
+    dest: /etc/apt/trusted.gpg.d/{{ item.file }}
+    content: "{{ item.key }}"
+    owner: root
+    group: root
+    mode: "0644"

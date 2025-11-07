@@ -1,0 +1,19 @@
+{{ ansible_managed | default("This file is managed by Ansible") | comment }}
+
+{%  for source in apt_sources_sources %}
+X-Repolib-Name: {{ source.name }}
+Types: {{ source.types | default(['deb']) | join(' ') }}
+URIs: {{ source.uris | join(' ') }}
+Suites: {{ source.suites | join(' ') }}
+{%  if source.components | default([]) | length > 0 %}
+Components: {{ source.components | join(' ') }}
+{%  endif %}
+Enabled: {{ 'yes' if (source.enabled | default(true)) else 'no' }}
+{%    if source.architectures | default([]) | length > 0 %}
+Architectures: {{ source.architectures | join(' ') }}
+{%    endif %}
+{%    if source.signed_by | default('') | length > 0 %}
+Signed-By: {{ source.signed_by }}
+{%    endif %}
+
+{%  endfor %}

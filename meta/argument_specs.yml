@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/role-arg-spec.json
+---
+argument_specs:
+  main:
+    short_description: Installs new-style (DEB822) source file
+    options:
+      apt_sources_target:
+        type: path
+        default: /etc/apt/sources.list.d/apt.sources
+
+      apt_sources_remove_other:
+        type: bool
+        default: false
+        description: Set to true to find and remove any other .source and .list files.
+
+      apt_sources_configuration_path:
+        type: path
+        default: /etc/apt
+        description: Path to APT configuration directory.
+
+      apt_sources_sources:
+        type: list
+        elements: dict
+        required: true
+        description: List of sources to template into file.
+        options:
+          name:
+            type: str
+            required: true
+            description: Human-readable description of source.
+
+          types:
+            type: list
+            elements: str
+            default: [deb]
+            description: List of source types (deb, deb-src).
+
+          uris:
+            type: list
+            elements: str
+            required: true
+            description: List of source URIs.
+
+          suites:
+            type: list
+            elements: str
+            required: true
+            description: List of suites of source (e.g. bookworm or 1.7_x86-64).
+
+          components:
+            type: list
+            elements: str
+            description: List of components of source (e.g. main, contrib, etc).
+
+          enabled:
+            type: bool
+            default: true
+            description: Set to false to disable source.
+
+          architectures:
+            type: list
+            elements: str
+            default: []
+            description: List of architectures to get from source.
+
+          signed_by:
+            type: path
+            description: Path of GPG key for this source.
+
+      apt_sources_copy_keys:
+        type: dict
+        default: {}
+        description: Dictionary of GPG keys to copy as trusted.

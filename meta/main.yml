@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/meta.json
+---
+galaxy_info:
+  namespace: insan3d
+  role_name: apt_sources
+  author: Alexander Pozlevich
+  license: MIT
+
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+
+  description: |
+    Installs new-style (DEB822) source file and optionally removes any other
+    sources files. No python3-debian is required.

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/inventory.json
+---
+apt_sources_remove_other: true
+apt_sources_configuration_path: /etc/apt
+apt_sources_target: /etc/apt/sources.list.d/apt.sources
+apt_sources_sources: []
+apt_sources_copy_keys: {}
